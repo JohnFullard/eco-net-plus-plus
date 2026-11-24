@@ -13,7 +13,7 @@ export default function AppHeader() {
         </button>
         <button
           type="button"
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-[var(--surface)] text-[var(--text-secondary)] shadow-[0_8px_24px_rgba(5,12,24,.22)] transition-colors hover:border-white/20 hover:text-white"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--text-secondary)] shadow-[var(--shadow-circle)] transition-colors hover:border-[var(--border)] hover:text-[var(--text-primary)]"
           aria-label="Settings"
         >
           <Settings size={20} strokeWidth={1.8} />

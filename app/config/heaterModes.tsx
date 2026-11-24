@@ -12,30 +12,30 @@ export const HEATER_MODES: Record<
   HeaterMode,
   { label: string; color: string; icon: React.ReactNode }
 > = {
-  off: { label: "Off", color: "#6B7280", icon: <Power size={20} /> },
+  off: { label: "Off", color: "var(--mode-off)", icon: <Power size={20} /> },
   vacation: {
     label: "Vacation",
-    color: "#06B6D4",
+    color: "var(--mode-vacation)",
     icon: <PalmtreeIcon size={20} />,
   },
   energySaver: {
     label: "Energy Saver",
-    color: "#10B981",
+    color: "var(--mode-energy-saver)",
     icon: <Leaf size={20} />,
   },
   highDemand: {
     label: "High Demand",
-    color: "#DC2626",
+    color: "var(--mode-high-demand)",
     icon: <Flame size={20} />,
   },
   electric: {
     label: "Electric",
-    color: "#FBBF24",
+    color: "var(--mode-electric)",
     icon: <Plug size={20} />,
   },
   heatPump: {
     label: "Heat Pump",
-    color: "#0EA5E9",
+    color: "var(--mode-heat-pump)",
     icon: <Fan size={20} />,
   },
 };

@@ -62,7 +62,7 @@ export default function WaterHeaterOverview({
 
   return (
     <>
-      <main className="min-h-screen bg-[#17243a] text-white">
+      <main className="min-h-screen bg-background text-text-primary">
         <div className="mx-auto flex min-h-[calc(100vh-76px)] w-full max-w-6xl items-center justify-center px-4 py-5 sm:min-h-[calc(100vh-84px)] sm:px-8">
           <section
             className="relative flex h-[min(820px,calc(100vh-116px))] min-h-[620px] w-full max-w-[820px] items-center justify-center"
@@ -87,15 +87,16 @@ export default function WaterHeaterOverview({
               <button
                 type="button"
                 onClick={openThermostat}
-                className="relative flex h-32 w-32 items-center justify-center rounded-full"
+                className="group relative flex h-32 w-32 items-center justify-center rounded-full bg-heater-surface shadow-thermostat transition-colors duration-200 ease-out"
                 style={{
-                  backgroundColor: "#263650",
                   border: `5px solid ${modeInfo.color}`,
-                  boxShadow:
-                    "0 14px 30px rgba(5, 12, 24, .28), inset 0 0 18px rgba(255,255,255,.025)",
                 }}
                 aria-label={`Open thermostat. ${modeInfo.label}, ${setpointValue} degrees Fahrenheit`}
               >
+                <span
+                  className="absolute inset-0 rounded-full bg-white/8 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                  aria-hidden="true"
+                />
                 <span className="flex flex-col items-center">
                   <span className="text-[38px] font-semibold leading-none tracking-tight sm:text-[44px]">
                     {Math.round(setpointValue)}°

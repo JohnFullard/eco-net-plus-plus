@@ -11,7 +11,7 @@ export default function TankTemperaturePill({
   const lowerTempColor = getTemperatureColor(lowerTemp);
 
   return (
-    <div className="flex w-28 flex-col items-stretch rounded-[28px] border border-slate-100/10 bg-[#263650] py-2 shadow-[0_12px_24px_rgba(5,12,24,.22)] sm:w-32">
+    <div className="flex w-28 flex-col items-stretch rounded-[28px] border border-border-subtle bg-heater-surface py-2 shadow-circle sm:w-32">
       <TemperatureCircle
         value={upperTemp}
         label="Upper"
@@ -38,7 +38,7 @@ function TemperatureCircle({
 }) {
   return (
     <div
-      className="mx-auto flex h-24 w-24 flex-col items-center justify-center rounded-full border-2 bg-[#263650] sm:h-28 sm:w-28"
+      className="mx-auto flex h-24 w-24 flex-col items-center justify-center rounded-full border-2 bg-heater-surface sm:h-28 sm:w-28"
       style={{ borderColor: color }}
     >
       <span

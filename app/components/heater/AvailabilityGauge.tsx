@@ -6,7 +6,7 @@ export default function AvailabilityGauge({ percent }: { percent: number }) {
 
   return (
     <div
-      className="relative flex h-32 w-32 items-center justify-center rounded-full bg-[#263650] shadow-[0_12px_24px_rgba(5,12,24,.22)]"
+      className="relative flex h-32 w-32 items-center justify-center rounded-full bg-heater-surface shadow-circle"
       aria-label={`${Math.round(clamped)} percent hot water available`}
     >
       <svg
@@ -14,7 +14,7 @@ export default function AvailabilityGauge({ percent }: { percent: number }) {
         viewBox="0 0 144 144"
         aria-hidden="true"
       >
-        <circle cx="72" cy="72" r="68" fill="none" stroke="rgba(148,163,184,.12)" strokeWidth="7" />
+        <circle cx="72" cy="72" r="68" fill="none" stroke="var(--gauge-track)" strokeWidth="7" />
         <circle
           cx="72"
           cy="72"

@@ -6,24 +6,85 @@
   --surface: #263650;
   --surface-raised: #30435e;
   --border: rgba(255, 255, 255, 0.10);
+  --border-subtle: rgba(255, 255, 255, 0.06);
   --text-primary: #f8fafc;
   --text-secondary: #aab5c4;
   --text-tertiary: #7d899a;
+  --text-muted: #94a3b8;
   --accent: #0ea5e9;
+
+  --modal-backdrop: rgba(2, 6, 23, 0.75);
+  --modal-surface: #0f172a;
+  --modal-surface-raised: #1e293b;
+  --modal-border: rgba(51, 65, 85, 0.8);
+  --control-surface: #1e293b;
+  --control-hover: #334155;
+  --gauge-track: rgba(148, 163, 184, 0.12);
+
+  --heater-surface: #263650;
+  --heater-surface-light: #314159;
+  --heater-outline: #7d8ba1;
+  --heater-outline-muted: #526179;
+  --heater-text: #9aa5b5;
+  --heater-shadow: #07111f;
+  --heater-inactive: #64748b;
+  --heater-warning: #fbbf24;
+
+  --mode-off: #6b7280;
+  --mode-vacation: #06b6d4;
+  --mode-energy-saver: #10b981;
+  --mode-high-demand: #dc2626;
+  --mode-electric: #fbbf24;
+  --mode-heat-pump: #0ea5e9;
+  --glow-heat-pump: rgba(14, 165, 233, 0.75);
+  --glow-heater-warning: rgba(251, 191, 36, 0.75);
+
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+
+  --color-modal-backdrop: var(--modal-backdrop);
+  --color-modal-surface: var(--modal-surface);
+  --color-modal-surface-raised: var(--modal-surface-raised);
+  --color-modal-border: var(--modal-border);
+  --color-control-surface: var(--control-surface);
+  --color-control-hover: var(--control-hover);
+  --color-gauge-track: var(--gauge-track);
+
+  --color-heater-surface: var(--heater-surface);
+  --color-heater-surface-light: var(--heater-surface-light);
+  --color-heater-outline: var(--heater-outline);
+  --color-heater-outline-muted: var(--heater-outline-muted);
+  --color-heater-text: var(--heater-text);
+  --color-heater-inactive: var(--heater-inactive);
+  --color-heater-warning: var(--heater-warning);
+
+  --color-mode-off: var(--mode-off);
+  --color-mode-vacation: var(--mode-vacation);
+  --color-mode-energy-saver: var(--mode-energy-saver);
+  --color-mode-high-demand: var(--mode-high-demand);
+  --color-mode-electric: var(--mode-electric);
+  --color-mode-heat-pump: var(--mode-heat-pump);
+
+  --shadow-circle: 0 12px 24px rgba(5, 12, 24, 0.22);
+  --shadow-thermostat:
+    0 14px 30px rgba(5, 12, 24, 0.28),
+    inset 0 0 18px rgba(255, 255, 255, 0.025);
+  --shadow-modal: 0 18px 36px rgba(2, 6, 23, 0.32);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
