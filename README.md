@@ -1,36 +1,117 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rheem Water Heater Management App
 
-## Getting Started
+A Next.js application to manage a Rheem hybrid heat pump water heater via ESPHome ESP32 controller.
 
-First, run the development server:
+## Features
+
+- **Scheduling**: Flexible multi-slot daily schedules with recurrence patterns
+- **Vacation Mode**: Departure/return date scheduling
+- **Dashboard**: Real-time water heater status and telemetry
+- **Energy Monitoring**: Historical power consumption and state tracking
+- **Diagnostics**: Device info, thermistor data, alert history
+- **Multi-User Households**: Share device control across family members
+
+## Tech Stack
+
+- **Frontend**: Next.js 16 + React 19 + TypeScript + Tailwind CSS
+- **Backend**: Next.js API Routes + TypeScript
+- **Database**: PostgreSQL 18 + Drizzle ORM
+- **Development**: Docker Compose for local PostgreSQL
+
+## Development Setup
+
+### Prerequisites
+
+- Node.js 18+ and npm
+- Docker and Docker Compose
+
+### Installation
+
+1. Clone the repository and install dependencies:
+
+```bash
+npm install
+```
+
+2. Start PostgreSQL:
+
+```bash
+docker-compose up -d
+```
+
+3. Run database migrations:
+
+```bash
+npm run db:push
+```
+
+4. Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The app will be available at `http://localhost:3000`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Database Commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run db:migrate` - Generate migrations from schema changes
+- `npm run db:push` - Apply pending migrations to the database
+- `npm run db:studio` - Open Drizzle Studio for database inspection
 
-## Learn More
+### Environment Variables
 
-To learn more about Next.js, take a look at the following resources:
+Configuration is managed through `.env.local`. See `.env.example` for the template.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Key variables:**
+- `DATABASE_URL` - PostgreSQL connection string
+- `NODE_ENV` - Environment (development/production)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
 
-## Deploy on Vercel
+```
+├── app/                  # Next.js App Router pages and layouts
+├── db/
+│   ├── schema.ts        # Drizzle ORM schema definitions
+│   └── migrations/      # SQL migration files
+├── lib/
+│   └── db.ts           # Database client initialization
+├── public/              # Static assets
+├── drizzle.config.ts    # Drizzle ORM configuration
+└── docker-compose.yml   # Local PostgreSQL setup
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Database Schema
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The app uses a household-based architecture supporting multi-user scenarios:
+
+- **households**: Groups multiple users together
+- **users**: User accounts with roles (admin/member)
+- **devices**: ESP32 water heater (1 per household for MVP)
+- **schedule_slots**: Configurable daily temperature/mode schedules
+- **vacation_schedule**: Vacation mode with optional return date
+- **thermostat_state**: Current real-time state
+- **energy_snapshots**: 5-minute interval power/state data
+- **state_changes**: Event log of component toggles
+- **device_telemetry**: Latest diagnostic readings
+- **alerts**: Historical alert log
+
+## Deployment
+
+### Local Testing
+
+The Docker Compose setup is compatible with cloud PostgreSQL providers:
+
+- **Vercel + Neon/Supabase**: Set DATABASE_URL in Vercel dashboard
+- **Railway/Render**: Auto-detects DATABASE_URL from environment
+- **AWS RDS/Digital Ocean**: Point DATABASE_URL to managed instance
+
+No application code changes needed—just update the connection string.
+
+## Contributing
+
+TBD
+
+## License
+
+MIT
