@@ -64,22 +64,9 @@ The app will be available at `http://localhost:3000`
 Configuration is managed through `.env.local`. See `.env.example` for the template.
 
 **Key variables:**
+
 - `DATABASE_URL` - PostgreSQL connection string
 - `NODE_ENV` - Environment (development/production)
-
-## Project Structure
-
-```
-├── app/                  # Next.js App Router pages and layouts
-├── db/
-│   ├── schema.ts        # Drizzle ORM schema definitions
-│   └── migrations/      # SQL migration files
-├── lib/
-│   └── db.ts           # Database client initialization
-├── public/              # Static assets
-├── drizzle.config.ts    # Drizzle ORM configuration
-└── docker-compose.yml   # Local PostgreSQL setup
-```
 
 ## Database Schema
 
