@@ -1,34 +1,27 @@
 {
-  "name": "rheem-water-heater",
+  "name": "eco-net-plus-plus",
   "version": "0.1.0",
   "private": true,
+  "workspaces": [
+    "eco-net-plus-plus-app",
+    "mqtt-gateway",
+    "packages/*"
+  ],
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
-    "db:migrate": "drizzle-kit migrate",
-    "db:push": "drizzle-kit push",
-    "db:studio": "drizzle-kit studio"
-  },
-  "dependencies": {
-    "drizzle-orm": "^0.45.4",
-    "lucide-react": "^1.77.0",
-    "next": "16.4.6",
-    "pg": "^8.23.1",
-    "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "dev": "npm run dev -w eco-net-plus-plus-app",
+    "dev:web": "npm run dev -w eco-net-plus-plus-app",
+    "dev:mqtt": "npm run dev -w mqtt-gateway",
+    "build": "npm run build -w eco-net-plus-plus-app",
+    "build:gateway": "npm run build -w mqtt-gateway",
+    "build:database": "npm run build -w @rheem/database",
+    "db:migrate": "DATABASE_URL='postgresql://postgres:postgres@localhost:5433/rheem_wh' npm run db:migrate -w @rheem/database",
+    "db:push": "DATABASE_URL='postgresql://postgres:postgres@localhost:5433/rheem_wh' npm run db:push -w @rheem/database",
+    "db:studio": "DATABASE_URL='postgresql://postgres:postgres@localhost:5433/rheem_wh' npm run db:studio -w @rheem/database",
+    "lint": "npm run lint -w eco-net-plus-plus-app",
+    "infra:up": "docker compose up -d postgres mosquitto mqtt-gateway",
+    "infra:down": "docker compose down"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
-    "@types/pg": "^8.23.1",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "drizzle-kit": "^0.31.11",
-    "eslint": "^9",
-    "eslint-config-next": "16.4.6",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "prettier": "^3.10.1"
   }
 }

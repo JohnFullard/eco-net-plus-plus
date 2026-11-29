@@ -15,14 +15,20 @@
 
 # next.js
 /.next/
+**/.next/
 /out/
 
 # production
 /build
+dist/
+**/dist/
 
 # misc
 .DS_Store
 *.pem
+
+# Icon base files
+brand/
 
 # debug
 npm-debug.log*
@@ -43,6 +49,15 @@ next-env.d.ts
 
 # impeccable
 /.impeccable
+PRODUCT.md
+DESIGN.md
 
 # drizzle migration meta
 /db/migrations/meta
+
+# MQTT runtime data and logs
+/mosquitto/data/*
+/mosquitto/log/*
+
+# VScode
+/.vscode

@@ -9,13 +9,68 @@ services:
     ports:
       - "${POSTGRES_PORT:-5433}:5432"
     volumes:
-      - postgres-data:/var/lib/postgresql/data
+      - postgres-data:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]
       interval: 10s
       timeout: 5s
       retries: 5
     restart: unless-stopped
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: rheem-water-heater-mosquitto
+    ports:
+      - "${MQTT_PORT:-1883}:1883"
+    volumes:
+      - ./mosquitto/config/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./mosquitto/data:/mosquitto/data
+      - ./mosquitto/log:/mosquitto/log
+    restart: unless-stopped
+
+  mqtt-gateway:
+    build:
+      context: .
+      dockerfile: mqtt-gateway/Dockerfile
+    container_name: rheem-water-heater-mqtt-gateway
+    environment:
+      MQTT_BROKER_URL: mqtt://mosquitto:1883
+      MQTT_TOPIC_PREFIX: ${MQTT_TOPIC_PREFIX:-rheem}
+      MQTT_GATEWAY_PORT: 3002
+      MQTT_CLIENT_ID: eco-net-plus-plus-gateway
+      ECONET_TOPIC_PREFIX: ${ECONET_TOPIC_PREFIX:-econet-hpwh}
+      MQTT_SUBSCRIBE_TOPICS: "${ECONET_TOPIC_PREFIX:-econet-hpwh}/#"
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-rheem_wh}
+    depends_on:
+      - mosquitto
+    ports:
+      - "${MQTT_GATEWAY_PORT:-3002}:3002"
+    restart: unless-stopped
+
+  app:
+    build:
+      context: .
+      dockerfile: eco-net-plus-plus-app/Dockerfile
+    container_name: econet-plus-plus
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-rheem_wh}
+      MQTT_GATEWAY_URL: http://mqtt-gateway:3002
+      HOSTNAME: 0.0.0.0
+      PORT: 3000
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${APP_PORT:-3333}:3000"
+    restart: unless-stopped
+
+  # cloudflared:
+  #   image: cloudflare/cloudflared:2026.11.2
+  #   container_name: cloudflared_econet
+  #   restart: unless-stopped
+  #   command: tunnel --no-autoupdate run --token ${TUNNEL_TOKEN}
+  #   environment:
+  #     - TUNNEL_TOKEN=${TUNNEL_TOKEN}
 
 volumes:
   postgres-data:
