@@ -33,6 +33,8 @@ all local.
 
 ## Usage
 
+Navigate to the web app and follow your OS/browser's steps to install app. Allow notification permissions even though those aren't implemented yet.
+
 #### Overview Page
 
 - Click the current temperature setting to bring up the thermostat controls
