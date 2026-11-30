@@ -1,8 +1,8 @@
 "use client";
 
+import ModePicker from "@/app/components/ModePicker";
 import TemperatureStepper from "@/app/components/TemperatureStepper";
 import TimePicker from "@/app/components/TimePicker";
-import { HEATER_MODES } from "@/app/config/heaterModes";
 import type { HeaterMode } from "@rheem/shared";
 import { Plus, RotateCcw, Split, X } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -409,7 +409,6 @@ export default function ScheduleView({ initialSlots = [] }: ScheduleViewProps) {
 
               <div className="space-y-2">
                 {block.slots.map((slot) => {
-                  const mode = HEATER_MODES[slot.mode];
                   return (
                     <div
                       key={slot.id}
@@ -436,44 +435,12 @@ export default function ScheduleView({ initialSlots = [] }: ScheduleViewProps) {
                         }
                       />
 
-                      <label className="relative min-w-0">
-                        <span className="sr-only">Mode</span>
-                        <select
-                          value={slot.mode}
-                          onChange={(event) =>
-                            updateSlot(block.id, slot.id, {
-                              mode: event.target.value as HeaterMode,
-                            })
-                          }
-                          className="h-12 w-full appearance-none rounded-lg border-0 bg-transparent pl-11 pr-2 text-sm font-semibold text-text-primary outline-none"
-                          style={{ color: mode.color }}
-                        >
-                          {(
-                            [
-                              "off",
-                              "vacation",
-                              "energySaver",
-                              "highDemand",
-                              "electric",
-                              "heatPump",
-                            ] as HeaterMode[]
-                          ).map((modeKey) => (
-                            <option
-                              key={modeKey}
-                              value={modeKey}
-                              style={{ color: "#f8fafc" }}
-                            >
-                              {HEATER_MODES[modeKey].label}
-                            </option>
-                          ))}
-                        </select>
-                        <span
-                          className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 [&>svg]:h-5 [&>svg]:w-5"
-                          style={{ color: mode.color }}
-                        >
-                          {mode.icon}
-                        </span>
-                      </label>
+                      <ModePicker
+                        value={slot.mode}
+                        onChange={(modeKey) =>
+                          updateSlot(block.id, slot.id, { mode: modeKey })
+                        }
+                      />
 
                       <button
                         type="button"
