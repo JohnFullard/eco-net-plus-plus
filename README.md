@@ -2,6 +2,45 @@
 
 A Next.js application to manage a Rheem hybrid heat pump water heater via ESPHome ESP32 controller.
 
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/Overview.png" alt="Overview screen" width="280">
+      <br>
+      <strong>Overview</strong>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/Thermostat.png" alt="Thermostat controls" width="280">
+      <br>
+      <strong>Thermostat</strong>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/Schedule.png" alt="Schedule screen" width="280">
+      <br>
+      <strong>Schedule</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/Vacation.png" alt="Vacation screen" width="280">
+      <br>
+      <strong>Vacation</strong>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/Energy.png" alt="Energy screen" width="280">
+      <br>
+      <strong>Energy</strong>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/Diagnostics.png" alt="Diagnostics screen" width="280">
+      <br>
+      <strong>Diagnostics</strong>
+    </td>
+  </tr>
+</table>
+
 ## But like... why?
 
 The EcoNet app was always flakey for us. The water heater would just randomly stop following the schedule

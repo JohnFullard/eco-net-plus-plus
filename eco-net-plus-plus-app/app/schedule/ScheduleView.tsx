@@ -412,7 +412,7 @@ export default function ScheduleView({ initialSlots = [] }: ScheduleViewProps) {
                   return (
                     <div
                       key={slot.id}
-                      className="grid grid-cols-[128px_82px_minmax(0,1fr)_36px] items-center gap-2 rounded-xl border border-white/[0.06] bg-background/25 p-2 sm:grid-cols-[140px_100px_minmax(0,1fr)_40px] sm:gap-3"
+                      className="grid grid-cols-[128px_94px_44px_36px] items-center gap-2 rounded-xl border border-white/[0.06] bg-background/25 p-2 pr-3 sm:grid-cols-[140px_100px_minmax(0,1fr)_40px] sm:gap-3"
                     >
                       <div>
                         <span className="sr-only">Start time</span>
